@@ -1,0 +1,148 @@
+---
+import { getCollection } from "astro:content";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import DocShell from "../../components/DocShell.astro";
+import { weekPath } from "../../data/site";
+
+const tutorials = (await getCollection("tutorials")).sort((a, b) => a.data.order - b.data.order);
+const learningTools = [
+  {
+    mark: "PROJECTS",
+    title: "项目题库",
+    titleEn: "Project Bank",
+    href: "/projects",
+    body: "把课程能力落到 8 周项目任务、结业作品和验收清单里。",
+    bodyEn: "Turn course skills into 8-week project tasks, capstones, and acceptance checks.",
+  },
+  {
+    mark: "RESOURCES",
+    title: "课件与资源",
+    titleEn: "Resources",
+    href: "/resources",
+    body: "需求澄清表、Prompt、测试清单、演示脚本和复盘材料。",
+    bodyEn: "Clarification forms, prompts, test checklists, demo scripts, and review materials.",
+  },
+  {
+    mark: "TEMPLATES",
+    title: "交付模板",
+    titleEn: "Templates",
+    href: "/templates",
+    body: "PRD、SOW、ADR、Runbook 和评估 Rubric 等可复用交付资产。",
+    bodyEn: "Reusable delivery assets such as PRDs, SOWs, ADRs, runbooks, and rubrics.",
+  },
+  {
+    mark: "ASSESS",
+    title: "评分体系",
+    titleEn: "Assessment",
+    href: "/assessment",
+    body: "用作品、工具轨迹、交付文档和边界意识判断学习成果。",
+    bodyEn: "Evaluate outcomes through artifacts, tool traces, delivery docs, and boundary awareness.",
+  },
+];
+const phases = [
+  {
+    mark: "START",
+    title: "先理解 FDE",
+    titleEn: "Understand FDE First",
+    href: "/learn/what-is-fde",
+    body: "明确前线部署工程师做什么、不做什么，以及为什么所有训练都围绕 AI 工具交付。",
+    bodyEn: "Clarify what a Forward Deployed Engineer does and does not do, and why training centers on AI-tool delivery.",
+  },
+  {
+    mark: "TOOLS",
+    title: "AI 工具工作流",
+    titleEn: "AI Tool Workflow",
+    href: "/learn/foundations",
+    body: "用 Codex、Claude Code、Antigravity、Cursor 理解项目、改页面、跑构建、查错误。",
+    bodyEn: "Use Codex, Claude Code, Antigravity, and Cursor to inspect projects, edit pages, run builds, and debug errors.",
+  },
+  {
+    mark: "BUILD",
+    title: "从需求到 Demo",
+    titleEn: "Requirement to Demo",
+    href: "/learn/prompt-to-ui",
+    body: "把企业需求写成 AI 工具任务卡、Prompt、页面结构和验收标准。",
+    bodyEn: "Turn business needs into AI-tool task briefs, prompts, page structures, and acceptance checks.",
+  },
+  {
+    mark: "AGENT",
+    title: "Agent 工作流",
+    titleEn: "Agent Workflow",
+    href: "/learn/agent-workflows",
+    body: "用 AI 工具画流程、生成最小 Demo、补测试，并保留人审、权限和审计边界。",
+    bodyEn: "Use AI tools to map flows, generate minimal demos, add tests, and preserve human review, access, and audit boundaries.",
+  },
+  {
+    mark: "SHIP",
+    title: "部署、评估与交付",
+    titleEn: "Deploy, Evaluate, Deliver",
+    href: "/learn/deployment",
+    body: "完成可访问 URL、日志检查、回滚说明、评估报告和交付文档。",
+    bodyEn: "Ship accessible URLs, log checks, rollback notes, evaluation reports, and delivery documents.",
+  },
+  {
+    mark: "FIELD",
+    title: "Soft Stack 与行业案例",
+    titleEn: "Soft Stack and Industry Cases",
+    href: "/learn/consulting",
+    body: "训练 Diagnostic Mindset，再进入跨境电商、文旅和企业诊断案例。",
+    bodyEn: "Train the Diagnostic Mindset, then move into commerce, tourism, and enterprise diagnosis cases.",
+  },
+];
+---
+
+<SiteLayout title="FDE FAN Learn | 课程总目录" description="FDE FAN Academy 课程总目录，围绕 Codex、Claude Code、Antigravity、Cursor 等 AI 工具组织 Forward Deployed Engineer 学习路径。">
+  <DocShell eyebrow="LEARN" title="从这里开始学习" titleEn="Start Learning Here" description="这里是上课入口：按阶段进入课程、教程和项目。想先看完整能力全景，请去系统路线图。" descriptionEn="This is the classroom entrance: follow stages into lessons, tutorials, and projects. Use the roadmap for the full capability map.">
+    <section class="insight-lesson">
+      <p class="eyebrow">LEARN VS ROADMAP</p>
+      <p>
+        <span class="zh">学习路径负责“下一步学什么”；系统路线图负责“为什么这些能力属于 FDE”。</span>
+        <span class="en">The learning path answers what to study next; the roadmap explains why these capabilities belong to FDE.</span>
+      </p>
+      <a class="cta-secondary" href="/roadmap">查看系统路线图</a>
+    </section>
+
+    <h2>阶段式课程入口</h2>
+    <section class="content-grid">
+      {phases.map((phase) => (
+        <a class="doc-card" href={phase.href}>
+          <span class="tag">{phase.mark}</span>
+          <h2><span class="zh">{phase.title}</span><span class="en">{phase.titleEn}</span></h2>
+          <p><span class="zh">{phase.body}</span><span class="en">{phase.bodyEn}</span></p>
+        </a>
+      ))}
+    </section>
+
+    <h2>学习工具箱</h2>
+    <section class="content-grid">
+      {learningTools.map((tool) => (
+        <a class="doc-card" href={tool.href}>
+          <span class="tag">{tool.mark}</span>
+          <h2><span class="zh">{tool.title}</span><span class="en">{tool.titleEn}</span></h2>
+          <p><span class="zh">{tool.body}</span><span class="en">{tool.bodyEn}</span></p>
+        </a>
+      ))}
+    </section>
+
+    <h2>8 周训练路径</h2>
+    <div class="timeline">
+      {weekPath.map(([week, zh, en]) => (
+        <a href="/projects">
+          <strong>{week}</strong>
+          <span class="zh">{zh}</span>
+          <span class="en">{en}</span>
+        </a>
+      ))}
+    </div>
+    <h2>12 篇基础教程</h2>
+    <div class="resource-list">
+      {tutorials.map((entry) => (
+        <a href={`/learn/tutorials/${entry.slug}`}>
+          <b><span class="zh">{entry.data.title}</span><span class="en">{entry.data.titleEn}</span></b>
+          <span class="zh">{entry.data.summary}</span>
+          <span class="en">{entry.data.summaryEn}</span>
+        </a>
+      ))}
+    </div>
+  </DocShell>
+</SiteLayout>

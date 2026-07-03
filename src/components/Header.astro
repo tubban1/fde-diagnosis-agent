@@ -1,0 +1,138 @@
+---
+import LanguageToggle from "./LanguageToggle";
+import { navItems } from "../data/site";
+
+const mobileMenuGroups = [
+  {
+    zh: "课程",
+    en: "Learn",
+    href: "/learn",
+    links: [
+      { href: "/learn", zh: "课程总目录", en: "Learn Home" },
+      { href: "/roadmap", zh: "系统路线图", en: "Roadmap" },
+      { href: "/learn/what-is-fde", zh: "FDE 是什么", en: "What Is FDE" },
+      { href: "/learn/foundations", zh: "AI 工具基础", en: "Foundations" },
+      { href: "/learn/agent-workflows", zh: "Agent 工作流", en: "Agent Workflows" },
+      { href: "/projects", zh: "项目题库", en: "Projects" },
+      { href: "/resources", zh: "资源库", en: "Resources" },
+      { href: "/templates", zh: "交付模板", en: "Templates" },
+      { href: "/assessment", zh: "评分体系", en: "Assessment" },
+    ],
+  },
+  {
+    zh: "行业",
+    en: "Industries",
+    href: "/industries",
+    links: [
+      { href: "/industries", zh: "行业实验室", en: "Industry Labs" },
+      { href: "/industries/cross-border-commerce", zh: "跨境电商", en: "Commerce" },
+      { href: "/industries/culture-tourism", zh: "文旅 AI", en: "Tourism AI" },
+    ],
+  },
+  {
+    zh: "案例",
+    en: "Cases",
+    href: "/cases",
+    links: [
+      { href: "/cases", zh: "案例库", en: "Case Library" },
+      { href: "/insights", zh: "专业洞察", en: "Insights" },
+      { href: "/cases/enterprise-transformation-diagnosis-agent", zh: "企业诊断案例", en: "Diagnosis Case" },
+      { href: "/cases/cross-border-ai-diagnosis", zh: "跨境 AI 诊断", en: "Commerce Diagnosis" },
+      { href: "/cases/tourism-smart-guide-agent", zh: "文旅导览 Agent", en: "Tourism Agent" },
+    ],
+  },
+  {
+    zh: "智能体",
+    en: "Agents",
+    href: "/agents",
+    links: [
+      { href: "/agents", zh: "智能体中心", en: "Agent Hub" },
+      { href: "/diagnosis", zh: "企业诊断 Agent", en: "Diagnosis Agent" },
+      { href: "/worldcup", zh: "世界杯预测 Agent", en: "World Cup Agent" },
+      { href: "/tools/diagnosis", zh: "诊断 Agent 说明", en: "Diagnosis Brief" },
+    ],
+  },
+];
+---
+
+<header class="site-header">
+  <a class="brand-lockup" href="/" aria-label="FDE FAN home">
+    <img src="/assets/fde-logo-mark.png" alt="" />
+    <span>FDE FAN</span>
+  </a>
+  <nav class="desktop-nav" aria-label="主导航">
+    {navItems.map((item) => (
+      <a href={item.href}>
+        <span class="zh">{item.zh}</span>
+        <span class="en">{item.en}</span>
+      </a>
+    ))}
+  </nav>
+  <div class="desktop-locale">
+    <LanguageToggle client:load />
+  </div>
+  <details class="mobile-menu">
+    <summary aria-label="打开导航">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </summary>
+    <button class="mobile-menu-backdrop" type="button" aria-label="关闭导航" data-mobile-menu-close></button>
+    <div class="mobile-menu-panel">
+      <div class="mobile-menu-head">
+        <span>
+          <span class="zh">导航</span>
+          <span class="en">Menu</span>
+        </span>
+        <button class="mobile-menu-close" type="button" data-mobile-menu-close>
+          <span class="zh">收回</span>
+          <span class="en">Close</span>
+        </button>
+      </div>
+      <LanguageToggle client:load />
+      <nav aria-label="移动端导航" class="mobile-menu-groups">
+        {mobileMenuGroups.map((group) => (
+          <details class="mobile-menu-group" open>
+            <summary>
+              <a href={group.href}>
+                <span class="zh">{group.zh}</span>
+                <span class="en">{group.en}</span>
+              </a>
+              <span class="mobile-menu-chevron">›</span>
+            </summary>
+            <div class="mobile-subnav">
+              {group.links.map((item) => (
+                <a href={item.href}>
+                  <span class="zh">{item.zh}</span>
+                  <span class="en">{item.en}</span>
+                </a>
+              ))}
+            </div>
+          </details>
+        ))}
+      </nav>
+    </div>
+  </details>
+</header>
+
+<script>
+  document.addEventListener("click", (event) => {
+    const target = event.target;
+    if (!(target instanceof HTMLElement)) return;
+    if (!target.closest("[data-mobile-menu-close]")) return;
+
+    const menu = target.closest(".mobile-menu");
+    if (menu instanceof HTMLDetailsElement) {
+      menu.open = false;
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    document.querySelectorAll(".mobile-menu[open]").forEach((menu) => {
+      if (menu instanceof HTMLDetailsElement) {
+        menu.open = false;
+      }
+    });
+  });
+</script>

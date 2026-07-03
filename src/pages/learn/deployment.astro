@@ -1,0 +1,66 @@
+---
+import { getCollection } from "astro:content";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import DocShell from "../../components/DocShell.astro";
+
+const tutorials = (await getCollection("tutorials")).filter((item) => item.data.track === "deployment").sort((a, b) => a.data.order - b.data.order);
+---
+
+<SiteLayout title="AI-Assisted Deployment System | FDE FAN" description="FDE 部署课程：用 AI 工具协助把本地前端或 Agent 工具发布成可访问、可测试、可回滚、可交付的线上应用。">
+  <DocShell eyebrow="DEPLOYMENT" title="AI 工具辅助部署" titleEn="AI-Assisted Deployment" description="部署不是发截图，也不是只配分享图。FDE 要会让 AI 工具协助检查构建、配置、数据连接、日志和回滚，把项目变成业务方能打开、测试、演示、复现和验收的稳定 URL。" descriptionEn="Deployment is not screenshots or share images. FDEs use AI tools to inspect builds, configuration, data connections, logs, and rollback so stakeholders can open, test, demo, reproduce, and accept a stable URL.">
+    <div class="note-panel">
+      <strong>一句话定义</strong>
+      <p>FDE 的部署交付，就是借助 AI 工具把 AI 生成或人工修正后的项目，从“我电脑上能跑”推进到“任何被授权的人都能通过链接使用，并且出问题能定位、修复和回滚”。</p>
+    </div>
+
+    <h2>部署包含哪些工作</h2>
+    <div class="matrix-grid two">
+      <div class="matrix-card">
+        <h3>构建与运行时</h3>
+        <p>让 AI 工具运行并解释 Vite/Astro/Next 的 build，确认项目不依赖本机缓存、临时文件或开发服务器。</p>
+      </div>
+      <div class="matrix-card">
+        <h3>托管平台</h3>
+        <p>用 AI 工具辅助判断 Vercel、Netlify、Cloudflare Pages、服务器或对象存储的适配性，理解静态站、SSR、Serverless API 的基本差异。</p>
+      </div>
+      <div class="matrix-card">
+        <h3>环境变量与密钥</h3>
+        <p>让 AI 工具检查 API Key、数据库地址、模型 Provider、回调地址是否正确进入平台环境变量，而不是写死在前端代码中。</p>
+      </div>
+      <div class="matrix-card">
+        <h3>接口与数据连接</h3>
+        <p>让 AI 工具根据日志和请求结果判断前端 API、数据库、模型服务、文件存储或第三方工具是否连接成功。</p>
+      </div>
+      <div class="matrix-card">
+        <h3>域名与访问控制</h3>
+        <p>让 AI 工具协助梳理正式域名、HTTPS、路径规则、登录限制、测试入口和必要的基础鉴权清单。</p>
+      </div>
+      <div class="matrix-card">
+        <h3>日志、监控与回滚</h3>
+        <p>会把构建日志、运行日志、错误堆栈交给 AI 工具解释；保留可回滚版本，避免线上改坏后无法恢复。</p>
+      </div>
+    </div>
+
+    <h2>FDE 部署验收清单</h2>
+    <ul>
+      <li>生产构建通过，线上 URL 能直接打开。</li>
+      <li>核心用户流程可完成：输入、处理、输出、异常状态都可验证。</li>
+      <li>API、数据库、模型调用和第三方工具在生产环境可用。</li>
+      <li>环境变量没有泄露到浏览器源码或公开仓库。</li>
+      <li>移动端、桌面端、慢网络、空数据和错误输入都有基本处理。</li>
+      <li>README 写清本地运行、生产部署、环境变量、已知限制和回滚方式。</li>
+      <li>分享图和 SEO 只是上线检查的一小部分，用于链接传播预览，不等于部署。</li>
+    </ul>
+
+    <h2>常见部署类型</h2>
+    <div class="content-grid">
+      <div class="doc-card"><span class="tag">Static</span><h3>静态前端 Demo</h3><p>适合展示页、工具原型、纯前端计算和课程项目。重点是 build 输出、路由、资源路径和域名。</p></div>
+      <div class="doc-card"><span class="tag">API</span><h3>带 Serverless API 的工具</h3><p>适合 Agent、报告生成、数据库读写和模型调用。重点是环境变量、超时、日志和错误回退。</p></div>
+      <div class="doc-card"><span class="tag">Ops</span><h3>企业交付包</h3><p>除了链接，还要给 README、测试清单、演示脚本、权限说明、风险边界和复盘报告。</p></div>
+    </div>
+
+    <div class="resource-list">
+      {tutorials.map((entry) => <a href={`/learn/tutorials/${entry.slug}`}><b>{entry.data.title}</b><span>{entry.data.summary}</span></a>)}
+    </div>
+  </DocShell>
+</SiteLayout>
